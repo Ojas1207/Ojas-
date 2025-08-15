@@ -1,8 +1,7 @@
-# pst2_main fragment 2.3
+# pst2_main fragment 2.4
 
 import json
 import datetime
-
 
 DATA_FILE = "msms.json"
 app_data = {}
@@ -101,3 +100,53 @@ def print_student_card(student_id):
         print(f"Printed student card to {filename}.")
     else:
         print(f"Error: Could not print card, student {student_id} not found.")
+
+def main():
+    load_data()
+
+    while True:
+        print("\n===== MSMS v2 (Persistent) =====")
+        print("1. Check-in Student")
+        print("2. Print Student Card")
+        print("3. Update Teacher Info")
+        print("4. Remove Student")
+        print("q. Quit and Save")
+        
+        choice = input("Enter your choice: ")
+        
+        made_change = False
+        if choice == '1':
+            student_id = int(input("Enter student ID: "))
+            course_id = input("Enter course ID: ")
+            check_in(student_id, course_id)
+            made_change = True
+
+        elif choice == '2':
+            student_id = int(input("Enter student ID: "))
+            print_student_card(student_id)
+
+        elif choice == '3':
+            teacher_id = int(input("Enter teacher ID: "))
+            field = input("Enter field to update (e.g., name, speciality): ")
+            value = input(f"Enter new value for {field}: ")
+            update_teacher(teacher_id, **{field: value})
+            made_change = True
+
+        elif choice == '4':
+            student_id = int(input("Enter student ID to remove: "))
+            remove_student(student_id)
+            made_change = True
+
+        elif choice.lower() == 'q':
+            print("Saving final changes and exiting.")
+            break
+        else:
+            print("Invalid choice.")
+            
+        if made_change:
+            save_data()
+
+    save_data()
+
+if __name__ == "__main__":
+    main()
