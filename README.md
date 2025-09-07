@@ -64,5 +64,62 @@ Follow the convention:
 
 ---
 
+#  Music School Management System (MSMS) – PST3
+
+This part of the project is about **rebuilding the system with Object-Oriented Programming (OOP)**.  
+The goal is to make the program cleaner, easier to manage, and ready for future upgrades.
+
+---
+
+## What PST3 Does
+
+- Changes messy procedural code into a **professional OOP design**.  
+- Splits the program into **3 layers**:  
+
+1. **Model (app/user.py, app/student.py, app/teacher.py)**  
+   - Classes for `User`, `StudentUser`, `TeacherUser`, and `Course`.  
+   - These classes hold data and will do actions later.  
+
+2. **Controller (app/schedule.py)**  
+   - `ScheduleManager` class controls everything.  
+   - Loads and saves data from `data/msms.json`.  
+   - Keeps track of student attendance.  
+
+3. **View (main.py)**  
+   - Main entry point of the program.  
+   - Handles user interaction (like showing roster, checking in students).  
+   - Calls the controller to do the actual work.  
+
+---
+
+##  How to Run
+
+1. Open terminal in the project folder.  
+2. Run the program:  
+   ```bash
+   python main.py
+   ```  
+3. The program will load data from `data/msms.json`.  
+
+---
+
+##  How to Test
+
+- Try checking in a student → it will be saved in `attendance_log`.  
+- View the daily roster → it shows students scheduled for that day.  
+- After running, check `data/msms.json` → attendance and data are updated.  
+
+---
+
+##  Design Choices
+
+- Used **OOP** to make code reusable and easier to expand.  
+- Used **JSON** for simple, human-readable storage.  
+- Kept files organized in folders:  
+  - `app/` → code files (Model + Controller)  
+  - `data/` → JSON file  
+  - `main.py` → program entry point  
+
+
 ## Author
 Ojas Srivastava   – FIT1056 – Semester 2, 2025
